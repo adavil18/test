@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Jan 27 10:45:09 2026
+
+@author: avdav
+"""
+
+#data point - scalar, series - vector, data frame matrix
+#pqrst is ecg waveform
+# loc vs iloc , indexing
+#can do positional indexing where you can assign a value for every single cell. 1 out of 100
+#boolean indexing, pass same amount of boolean indexing as the amount of things you have
+
+import pandas as pd
+
+s1 = pd.Series(['pizza', 'beans',
+'hamburger'], index=['Bill', 'Joe',
+'Umu'])
+print(s1)
+print(s1.shape)
+print(s1.index)
+print(s1.loc['Bill'])
+print(s1.iloc[2])
+
+s2 = pd.Series({'Bill': 'pizza','Joe': 'beans', 'Umu':'hamburger’})
+print(s2)
+print(s2.shape)
+print(s2.index)
+print(s2.loc['Bill'])
+print(s2.iloc[2])
+
+df1 = pd.DataFrame([['pizza',
+'jolt_cola'], ['beans', 'tea'],
+['hamburger', 'coca_cola']], index =
+['Bill', 'Joe', 'Umu'], columns =
+['Food', 'Drink'])
+print(df1)
+print(df1.loc['Bill'])
+print(df1.loc['Bill', 'Food'])
+print(df1.iloc[0])
+print(df1.iloc[0,1])
+
+df2 = pd.DataFrame({
+'Food': {'Bill': 'pizza', 'Joe':
+'beans', 'Umu': 'hamburger'},
+'Drink': {'Bill': 'jolt_cola',
+'Joe': 'tea', 'Umu': 'coca_cola' }})
+print(df2)
+print(df2.loc['Bill'])
+print(df2.loc['Bill', 'Food'])
+print(df2.iloc[0])
+print(df2.iloc[0,1])
+
+# Write out csv file
+s1.to_csv('lunch_Series.csv')
+# Write out csv file
+df1.to_csv('lunch_DataFrame.csv')
+
